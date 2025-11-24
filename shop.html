@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - LYNX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <div class="logo">LYNX</div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link active">Shop</a>
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="8" cy="8" r="6"/>
+                        <path d="M13 13l5 5"/>
+                    </svg>
+                </button>
+                
+                <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 1h3l2.68 13.39a1 1 0 001 .61h9.72a1 1 0 001-.78l1.6-8.22H5"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="toggle-slider"></span>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Container -->
+    <div class="shop-container">
+        <!-- Mobile Filter Toggle -->
+        <button class="mobile-filter-toggle" id="mobileFilterToggle">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h14M6 10h8M9 14h2"/>
+            </svg>
+            Filters
+        </button>
+
+        <!-- Sidebar Filters -->
+        <aside class="shop-sidebar" id="shopSidebar">
+            <div class="sidebar-header">
+                <h3>Filters</h3>
+                <button class="sidebar-close" id="sidebarClose">&times;</button>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Category</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="all" checked>
+                        <span>All Products</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="audio">
+                        <span>Audio</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="chargers">
+                        <span>Chargers</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="cases">
+                        <span>Cases</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="category" value="wearables">
+                        <span>Wearables</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Compatibility</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="compatibility" value="iphone">
+                        <span>iPhone</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="compatibility" value="android">
+                        <span>Android</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="compatibility" value="universal">
+                        <span>Universal</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Price Range</h4>
+                <div class="price-range">
+                    <input type="range" id="priceRange" min="0" max="500" value="500" step="10">
+                    <div class="price-values">
+                        <span>$0</span>
+                        <span id="maxPrice">$500</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Product Type</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="type" value="wireless">
+                        <span>Wireless</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="type" value="wired">
+                        <span>Wired</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="type" value="magnetic">
+                        <span>Magnetic</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Rating</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="all" checked>
+                        <span>All Ratings</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="4">
+                        <span>4★ & above</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="4.5">
+                        <span>4.5★ & above</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Special</h4>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="special" value="new">
+                        <span>New Arrivals</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="special" value="popular">
+                        <span>Popular</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="special" value="sale">
+                        <span>On Sale</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Color</h4>
+                <div class="color-filters">
+                    <button class="color-filter" data-color="black" style="background: #000"></button>
+                    <button class="color-filter" data-color="white" style="background: #fff; border: 1px solid #ddd"></button>
+                    <button class="color-filter" data-color="gold" style="background: #D5B35E"></button>
+                    <button class="color-filter" data-color="silver" style="background: #C0C0C0"></button>
+                    <button class="color-filter" data-color="blue" style="background: #4DA8FF"></button>
+                    <button class="color-filter" data-color="purple" style="background: #B57CFF"></button>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary filter-reset" id="resetFilters">Reset Filters</button>
+        </aside>
+
+        <!-- Product Grid Section -->
+        <main class="shop-main">
+            <div class="shop-header">
+                <h1 class="shop-title">All Products</h1>
+                <div class="shop-controls">
+                    <span class="product-count" id="productCount">12 Products</span>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A-Z</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+
+            <div class="no-products" id="noProducts" style="display: none;">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="40" cy="40" r="30"/>
+                    <path d="M28 35h24M28 45h24"/>
+                </svg>
+                <h3>No products found</h3>
+                <p>Try adjusting your filters</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="footer-title">LYNX</h3>
+                    <p class="footer-text">Premium tech luxury for the modern lifestyle.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                <circle cx="12" cy="12" r="4"/>
+                                <circle cx="18" cy="6" r="1"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="WhatsApp">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html?category=audio">Audio</a></li>
+                        <li><a href="shop.html?category=chargers">Chargers</a></li>
+                        <li><a href="shop.html?category=cases">Cases</a></li>
+                        <li><a href="shop.html?category=wearables">Wearables</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 LYNX. All rights reserved. Crafted with precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="product-modal-grid">
+                <div class="product-modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="product-modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <div class="product-rating" id="modalRating"></div>
+                    <p class="product-price" id="modalPrice"></p>
+                    <p class="product-description" id="modalDescription"></p>
+                    <div class="product-variants" id="modalVariants"></div>
+                    <button class="btn btn-primary" id="modalAddToCart">Add to Cart</button>
+                    <button class="btn btn-whatsapp" id="modalWhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Buy on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

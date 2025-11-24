@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYNX - Premium Tech Luxury</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <div class="logo">LYNX</div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="8" cy="8" r="6"/>
+                        <path d="M13 13l5 5"/>
+                    </svg>
+                </button>
+                
+                <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 1h3l2.68 13.39a1 1 0 001 .61h9.72a1 1 0 001-.78l1.6-8.22H5"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="toggle-slider"></span>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider Section -->
+    <section class="hero-slider" id="heroSlider">
+        <div class="slider-container">
+            <div class="slide active">
+                <div class="slide-bg" style="background: linear-gradient(135deg, rgba(213, 179, 94, 0.1), rgba(228, 194, 117, 0.2));">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Revolutionary Sound</h1>
+                        <p class="slide-subtitle">Experience audio like never before with LYNX Premium Earbuds</p>
+                        <div class="slide-actions">
+                            <button class="btn btn-primary" onclick="window.location.href='shop.html'">Shop Now</button>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background: linear-gradient(135deg, rgba(77, 168, 255, 0.1), rgba(181, 124, 255, 0.1));">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Ultra Fast Charging</h1>
+                        <p class="slide-subtitle">Power up in minutes with our advanced GaN technology</p>
+                        <div class="slide-actions">
+                            <button class="btn btn-primary" onclick="window.location.href='shop.html'">Shop Now</button>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background: linear-gradient(135deg, rgba(0, 246, 189, 0.1), rgba(77, 168, 255, 0.1));">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Premium Protection</h1>
+                        <p class="slide-subtitle">Luxury cases designed for perfection and durability</p>
+                        <div class="slide-actions">
+                            <button class="btn btn-primary" onclick="window.location.href='shop.html'">Shop Now</button>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background: linear-gradient(135deg, rgba(213, 179, 94, 0.15), rgba(0, 246, 189, 0.1));">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Smart Wearables</h1>
+                        <p class="slide-subtitle">Track your life with precision and style</p>
+                        <div class="slide-actions">
+                            <button class="btn btn-primary" onclick="window.location.href='shop.html'">Shop Now</button>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background: linear-gradient(135deg, rgba(181, 124, 255, 0.1), rgba(213, 179, 94, 0.1));">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Wireless Freedom</h1>
+                        <p class="slide-subtitle">Cut the cord, embrace the future of connectivity</p>
+                        <div class="slide-actions">
+                            <button class="btn btn-primary" onclick="window.location.href='shop.html'">Shop Now</button>
+                            <button class="btn btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="slider-nav prev" id="heroPrev" aria-label="Previous">‹</button>
+        <button class="slider-nav next" id="heroNext" aria-label="Next">›</button>
+        
+        <div class="slider-dots" id="heroDots"></div>
+    </section>
+
+    <!-- Featured Products Slider -->
+    <section class="featured-products" id="featuredProducts">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Handpicked luxury tech essentials</p>
+            </div>
+
+            <div class="products-slider-wrapper">
+                <button class="products-slider-nav prev" id="productsPrev">‹</button>
+                <div class="products-slider" id="productsSlider">
+                    <!-- Products will be dynamically loaded -->
+                </div>
+                <button class="products-slider-nav next" id="productsNext">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Shop By Category</h2>
+                <p class="section-subtitle">Explore our premium collections</p>
+            </div>
+
+            <div class="categories-grid">
+                <a href="shop.html?category=audio" class="category-card">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 18v12a6 6 0 006 6h4a6 6 0 006-6V18a6 6 0 00-6-6h-4a6 6 0 00-6 6z"/>
+                            <path d="M24 18v12a6 6 0 006 6h4a6 6 0 006-6V18a6 6 0 00-6-6h-4a6 6 0 00-6 6z"/>
+                            <path d="M8 24h8M32 24h8"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Audio</h3>
+                    <p class="category-desc">Premium earbuds & headphones</p>
+                </a>
+
+                <a href="shop.html?category=chargers" class="category-card">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8l-6 12h12l-6 12"/>
+                            <rect x="12" y="28" width="24" height="12" rx="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Chargers</h3>
+                    <p class="category-desc">Ultra-fast charging solutions</p>
+                </a>
+
+                <a href="shop.html?category=cases" class="category-card">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="10" y="6" width="28" height="36" rx="4"/>
+                            <circle cx="24" cy="36" r="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Cases</h3>
+                    <p class="category-desc">Luxury protection & style</p>
+                </a>
+
+                <a href="shop.html?category=wearables" class="category-card">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="14" y="16" width="20" height="16" rx="4"/>
+                            <path d="M18 16v-4a2 2 0 012-2h8a2 2 0 012 2v4M18 32v4a2 2 0 002 2h8a2 2 0 002-2v-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="category-title">Wearables</h3>
+                    <p class="category-desc">Smart watches & bands</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title">About LYNX</h2>
+                    <p class="about-text">
+                        LYNX represents the perfect fusion of luxury and technology. We curate premium tech accessories 
+                        that combine cutting-edge innovation with timeless design.
+                    </p>
+                    <p class="about-text">
+                        Every product in our collection is carefully selected to meet the highest standards of quality, 
+                        performance, and aesthetics. Experience technology elevated to art.
+                    </p>
+                    <button class="btn btn-primary">Discover Our Story</button>
+                </div>
+                <div class="about-image">
+                    <div class="about-image-placeholder">
+                        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="20" y="20" width="80" height="80" rx="12"/>
+                            <path d="M40 60l20 20 40-40"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="footer-title">LYNX</h3>
+                    <p class="footer-text">Premium tech luxury for the modern lifestyle.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                <circle cx="12" cy="12" r="4"/>
+                                <circle cx="18" cy="6" r="1"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="WhatsApp">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html?category=audio">Audio</a></li>
+                        <li><a href="shop.html?category=chargers">Chargers</a></li>
+                        <li><a href="shop.html?category=cases">Cases</a></li>
+                        <li><a href="shop.html?category=wearables">Wearables</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 LYNX. All rights reserved. Crafted with precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" id="whatsappFloat" aria-label="Contact us on WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LYNX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-logo">LYNX Admin</div>
+            <div class="admin-header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="toggle-slider"></span>
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                    View Site
+                </button>
+                <button class="btn btn-primary" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <a href="#dashboard" class="admin-nav-link active" onclick="showSection('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="6" height="6" rx="1"/>
+                        <rect x="11" y="3" width="6" height="6" rx="1"/>
+                        <rect x="3" y="11" width="6" height="6" rx="1"/>
+                        <rect x="11" y="11" width="6" height="6" rx="1"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#products" class="admin-nav-link" onclick="showSection('products')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="5" width="16" height="12" rx="2"/>
+                        <path d="M2 9h16M6 5V3M14 5V3"/>
+                    </svg>
+                    Products
+                </a>
+                <a href="#orders" class="admin-nav-link" onclick="showSection('orders')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 1h3l2.68 13.39a1 1 0 001 .61h9.72a1 1 0 001-.78l1.6-8.22H5"/>
+                    </svg>
+                    Orders
+                </a>
+                <a href="#customers" class="admin-nav-link" onclick="showSection('customers')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 19v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/>
+                        <circle cx="10" cy="6" r="4"/>
+                    </svg>
+                    Customers
+                </a>
+                <a href="#analytics" class="admin-nav-link" onclick="showSection('analytics')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 18h18M3 14l4-4 4 4 6-10"/>
+                    </svg>
+                    Analytics
+                </a>
+                <a href="#settings" class="admin-nav-link" onclick="showSection('settings')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="10" cy="10" r="3"/>
+                        <path d="M10 1v2m0 14v2M3.22 3.22l1.42 1.42m11.32 11.32l1.42 1.42M1 10h2m14 0h2M3.22 16.78l1.42-1.42M15.36 4.64l1.42-1.42"/>
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section class="admin-section active" id="dashboard">
+                <div class="admin-section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening today</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-gold">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">$47,589</div>
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-change positive">+12.5%</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 1h3l2.68 13.39a1 1 0 001 .61h9.72a1 1 0 001-.78l1.6-8.22H5"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-label">Total Orders</div>
+                            <div class="stat-change positive">+8.2%</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-purple">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">8,924</div>
+                            <div class="stat-label">Total Customers</div>
+                            <div class="stat-change positive">+15.3%</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-green">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                <path d="M2 9h20"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Total Products</div>
+                            <div class="stat-change positive">+4 new</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Recent Orders</h3>
+                        <div class="table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrders">
+                                    <!-- Orders loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Popular Products</h3>
+                        <div class="popular-products" id="popularProducts">
+                            <!-- Products loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="admin-section" id="products">
+                <div class="admin-section-header">
+                    <div>
+                        <h1>Products Management</h1>
+                        <p>Manage your product inventory</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddProductModal()">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 4v12M4 10h12"/>
+                        </svg>
+                        Add New Product
+                    </button>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-filters">
+                        <input type="text" placeholder="Search products..." id="productSearch" class="admin-search">
+                        <select id="categoryFilter" class="admin-select">
+                            <option value="">All Categories</option>
+                            <option value="audio">Audio</option>
+                            <option value="chargers">Chargers</option>
+                            <option value="cases">Cases</option>
+                            <option value="wearables">Wearables</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable">
+                                <!-- Products loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section class="admin-section" id="orders">
+                <div class="admin-section-header">
+                    <h1>Orders Management</h1>
+                    <p>Track and manage all orders</p>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-filters">
+                        <input type="text" placeholder="Search orders..." id="orderSearch" class="admin-search">
+                        <select id="statusFilter" class="admin-select">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTable">
+                                <!-- Orders loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section class="admin-section" id="customers">
+                <div class="admin-section-header">
+                    <h1>Customers Management</h1>
+                    <p>View and manage customer information</p>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-filters">
+                        <input type="text" placeholder="Search customers..." id="customerSearch" class="admin-search">
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Orders</th>
+                                    <th>Total Spent</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTable">
+                                <!-- Customers loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="admin-section" id="analytics">
+                <div class="admin-section-header">
+                    <h1>Analytics & Reports</h1>
+                    <p>Track your business performance</p>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3>Sales Overview</h3>
+                        <div class="chart-placeholder">
+                            <svg width="100%" height="300" viewBox="0 0 600 300">
+                                <path d="M 20 250 L 100 200 L 180 220 L 260 150 L 340 170 L 420 100 L 500 130 L 580 80" 
+                                      fill="none" stroke="currentColor" stroke-width="3"/>
+                                <text x="300" y="150" text-anchor="middle" font-size="16" fill="currentColor">Sales Chart</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>Category Distribution</h3>
+                        <div class="chart-placeholder">
+                            <svg width="100%" height="300" viewBox="0 0 300 300">
+                                <circle cx="150" cy="150" r="100" fill="none" stroke="currentColor" stroke-width="40" 
+                                        stroke-dasharray="157 314"/>
+                                <text x="150" y="160" text-anchor="middle" font-size="16" fill="currentColor">Categories</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="admin-section" id="settings">
+                <div class="admin-section-header">
+                    <h1>Settings</h1>
+                    <p>Manage your store settings</p>
+                </div>
+
+                <div class="admin-card">
+                    <h3>General Settings</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label>Store Name</label>
+                            <input type="text" value="LYNX">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Email</label>
+                            <input type="email" value="support@lynx.com">
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="tel" value="+1 (555) 123-4567">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="admin-modal" id="productModal">
+        <div class="admin-modal-overlay" onclick="closeProductModal()"></div>
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <button class="admin-modal-close" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="form-group">
+                        <label for="productName">Product Name *</label>
+                        <input type="text" id="productName" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productCategory">Category *</label>
+                            <select id="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="audio">Audio</option>
+                                <option value="chargers">Chargers</option>
+                                <option value="cases">Cases</option>
+                                <option value="wearables">Wearables</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price ($) *</label>
+                            <input type="number" id="productPrice" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productOriginalPrice">Original Price ($)</label>
+                            <input type="number" id="productOriginalPrice" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="productRating">Rating</label>
+                            <input type="number" id="productRating" step="0.1" min="0" max="5" value="4.5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Description *</label>
+                        <textarea id="productDescription" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productImage">Image URL *</label>
+                        <input type="url" id="productImage" placeholder="https://..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productFeatures">Features (comma separated)</label>
+                        <input type="text" id="productFeatures" placeholder="Feature 1, Feature 2, Feature 3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productColors">Colors (comma separated)</label>
+                        <input type="text" id="productColors" placeholder="Black, White, Gold">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Compatibility</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="compatibility" value="iphone"> iPhone</label>
+                                <label><input type="checkbox" name="compatibility" value="android"> Android</label>
+                                <label><input type="checkbox" name="compatibility" value="universal"> Universal</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="type" value="wireless"> Wireless</label>
+                                <label><input type="checkbox" name="type" value="wired"> Wired</label>
+                                <label><input type="checkbox" name="type" value="magnetic"> Magnetic</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Badges</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="badges" value="new"> New</label>
+                            <label><input type="checkbox" name="badges" value="popular"> Popular</label>
+                            <label><input type="checkbox" name="badges" value="sale"> Sale</label>
+                        </div>
+                    </div>
+
+                    <div class="admin-modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

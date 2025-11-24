@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LYNX</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer">LYNX</div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="index.html#categories" class="nav-link">Categories</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="toggle-slider"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-header">
+                <h1 class="checkout-title">Secure Checkout</h1>
+                <div class="checkout-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Shipping</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Checkout Form -->
+                <div class="checkout-main">
+                    <!-- Step 1: Shipping Information -->
+                    <div class="checkout-step" id="step1">
+                        <div class="checkout-card">
+                            <h2 class="checkout-card-title">Shipping Information</h2>
+                            
+                            <form id="shippingForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="shippingFirstName">First Name *</label>
+                                        <input type="text" id="shippingFirstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="shippingLastName">Last Name *</label>
+                                        <input type="text" id="shippingLastName" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="shippingEmail">Email Address *</label>
+                                    <input type="email" id="shippingEmail" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="shippingPhone">Phone Number *</label>
+                                    <input type="tel" id="shippingPhone" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="shippingAddress">Street Address *</label>
+                                    <input type="text" id="shippingAddress" placeholder="123 Main Street" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="shippingApt">Apartment, Suite, etc.</label>
+                                    <input type="text" id="shippingApt" placeholder="Apt 4B">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="shippingCity">City *</label>
+                                        <input type="text" id="shippingCity" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="shippingState">State/Province *</label>
+                                        <input type="text" id="shippingState" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="shippingZip">ZIP/Postal Code *</label>
+                                        <input type="text" id="shippingZip" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="shippingCountry">Country *</label>
+                                        <select id="shippingCountry" required>
+                                            <option value="">Select Country</option>
+                                            <option value="US">United States</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="GB">United Kingdom</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="DE">Germany</option>
+                                            <option value="FR">France</option>
+                                            <option value="JP">Japan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="shipping-methods">
+                                    <h3>Shipping Method</h3>
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shipping" value="standard" checked>
+                                        <div class="shipping-option-content">
+                                            <div>
+                                                <strong>Standard Shipping</strong>
+                                                <p>5-7 business days</p>
+                                            </div>
+                                            <strong>Free</strong>
+                                        </div>
+                                    </label>
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shipping" value="express">
+                                        <div class="shipping-option-content">
+                                            <div>
+                                                <strong>Express Shipping</strong>
+                                                <p>2-3 business days</p>
+                                            </div>
+                                            <strong>$15.00</strong>
+                                        </div>
+                                    </label>
+                                    <label class="shipping-option">
+                                        <input type="radio" name="shipping" value="overnight">
+                                        <div class="shipping-option-content">
+                                            <div>
+                                                <strong>Overnight Shipping</strong>
+                                                <p>Next business day</p>
+                                            </div>
+                                            <strong>$35.00</strong>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-full" onclick="goToStep(2)">
+                                    Continue to Payment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Payment Information -->
+                    <div class="checkout-step" id="step2" style="display: none;">
+                        <div class="checkout-card">
+                            <h2 class="checkout-card-title">Payment Information</h2>
+                            
+                            <div class="payment-methods">
+                                <label class="payment-method">
+                                    <input type="radio" name="payment" value="card" checked>
+                                    <div class="payment-method-content">
+                                        <svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="1" y="4" width="30" height="16" rx="2"/>
+                                            <path d="M1 10h30"/>
+                                        </svg>
+                                        <span>Credit/Debit Card</span>
+                                    </div>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="payment" value="paypal">
+                                    <div class="payment-method-content">
+                                        <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor">
+                                            <path d="M20 4H12c-2 0-3 1-3 3v10c0 2 1 3 3 3h8c2 0 3-1 3-3V7c0-2-1-3-3-3z"/>
+                                            <text x="16" y="15" text-anchor="middle" font-size="8" fill="white">PP</text>
+                                        </svg>
+                                        <span>PayPal</span>
+                                    </div>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="payment" value="whatsapp">
+                                    <div class="payment-method-content">
+                                        <svg width="32" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884z"/>
+                                        </svg>
+                                        <span>WhatsApp Checkout</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <form id="paymentForm">
+                                <div class="form-group">
+                                    <label for="cardNumber">Card Number *</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cardName">Cardholder Name *</label>
+                                    <input type="text" id="cardName" placeholder="John Doe">
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cardExpiry">Expiry Date *</label>
+                                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cardCvv">CVV *</label>
+                                        <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+
+                                <div class="form-group-checkbox">
+                                    <label>
+                                        <input type="checkbox" id="billingAddress">
+                                        <span>Billing address same as shipping</span>
+                                    </label>
+                                </div>
+
+                                <div class="checkout-actions">
+                                    <button type="button" class="btn btn-secondary" onclick="goToStep(1)">
+                                        Back to Shipping
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="goToStep(3)">
+                                        Complete Order
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Order Confirmation -->
+                    <div class="checkout-step" id="step3" style="display: none;">
+                        <div class="checkout-card order-confirmation">
+                            <div class="confirmation-icon">
+                                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3">
+                                    <circle cx="40" cy="40" r="35"/>
+                                    <path d="M20 40l15 15 25-25"/>
+                                </svg>
+                            </div>
+                            <h2>Order Confirmed!</h2>
+                            <p class="confirmation-text">Thank you for your purchase. Your order has been successfully placed.</p>
+                            <div class="confirmation-details">
+                                <div class="confirmation-item">
+                                    <span>Order Number</span>
+                                    <strong id="orderNumber">Loading...</strong>
+                                </div>
+                                <div class="confirmation-item">
+                                    <span>Order Date</span>
+                                    <strong id="orderDate">Loading...</strong>
+                                </div>
+                                <div class="confirmation-item">
+                                    <span>Total Amount</span>
+                                    <strong id="orderTotal">Loading...</strong>
+                                </div>
+                            </div>
+                            <p class="confirmation-email">A confirmation email has been sent to your email address.</p>
+                            <div class="confirmation-actions">
+                                <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                                    Continue Shopping
+                                </button>
+                                <button class="btn btn-secondary" onclick="window.print()">
+                                    Print Receipt
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="checkout-sidebar">
+                    <div class="checkout-card order-summary">
+                        <h2 class="checkout-card-title">Order Summary</h2>
+                        
+                        <div class="order-items" id="checkoutItems">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+
+                        <div class="order-totals">
+                            <div class="order-total-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="order-total-row">
+                                <span>Shipping</span>
+                                <span id="shippingCost">Free</span>
+                            </div>
+                            <div class="order-total-row">
+                                <span>Tax (Estimated)</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="order-total-divider"></div>
+                            <div class="order-total-row order-total-final">
+                                <strong>Total</strong>
+                                <strong id="finalTotal">$0.00</strong>
+                            </div>
+                        </div>
+
+                        <div class="promo-code">
+                            <input type="text" placeholder="Promo code" id="promoCode">
+                            <button class="btn btn-secondary" onclick="applyPromo()">Apply</button>
+                        </div>
+
+                        <div class="order-security">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0110 0v4"/>
+                            </svg>
+                            <div>
+                                <strong>Secure Checkout</strong>
+                                <p>Your information is protected with 256-bit SSL encryption</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 LYNX. All rights reserved. Crafted with precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>
